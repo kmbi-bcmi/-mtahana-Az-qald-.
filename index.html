@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <title>Geri Sayım</title>
+    <style>
+        body {
+            margin: 0;
+            background: radial-gradient(circle at top, #1a1a1a, #000);
+            color: white;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            text-align: center;
+            padding: 40px 60px;
+            border-radius: 16px;
+            background: rgba(0, 0, 0, 0.6);
+            box-shadow: 0 0 40px rgba(255, 0, 0, 0.3);
+        }
+
+        #timer {
+            font-size: 56px;
+            font-weight: bold;
+            color: #ff2b2b;
+            text-shadow: 0 0 20px rgba(255, 0, 0, 0.8);
+            margin-bottom: 20px;
+        }
+
+        .warning {
+            font-size: 22px;
+            letter-spacing: 2px;
+            color: #ffffff;
+            opacity: 0.85;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="timer">Yüklənir...</div>
+    <div class="warning">VAXT SƏNİ GÖZLƏMİR</div>
+</div>
+
+<script>
+    const TOTAL_SECONDS = 1176 * 3600;
+    const STORAGE_KEY = "geri_sayim_bitis_vaxti";
+
+    let endTime = localStorage.getItem(STORAGE_KEY);
+
+    if (!endTime) {
+        endTime = Date.now() + TOTAL_SECONDS * 1000;
+        localStorage.setItem(STORAGE_KEY, endTime);
+    }
+
+    function updateTimer() {
+        const now = Date.now();
+        let remaining = Math.floor((endTime - now) / 1000);
+
+        if (remaining <= 0) {
+            document.getElementById("timer").innerText = "VAQT BITDI";
+            return;
+        }
+
+        const hours = Math.floor(remaining / 3600);
+        const minutes = Math.floor((remaining % 3600) / 60);
+        const seconds = remaining % 60;
+
+        document.getElementById("timer").innerText =
+            `${hours} saat ${minutes} dəq ${seconds} san`;
+    }
+
+    updateTimer();
+    setInterval(updateTimer, 1000);
+</script>
+
+</body>
+</html>
